@@ -56,7 +56,7 @@ Visit `http://localhost:3000` for the site and `http://localhost:3000/admin` to 
 
 ## 2. Deploying to priyankdesai.in
 
-SQLite requires a host with persistent filesystem storage. Deploy this project to a traditional Node.js host or VPS and keep `prisma/dev.db` on persistent storage. Vercel's serverless filesystem is not suitable for SQLite because database writes do not persist between invocations.
+SQLite requires a host with persistent filesystem storage for admin updates. Vercel can serve the seeded `prisma/dev.db` as read-only portfolio content, but its serverless filesystem cannot persist database writes. Deploy to a traditional Node.js host or VPS when you need `/admin` changes and contact messages to persist.
 
 ### Step A — Push this project to GitHub
 
