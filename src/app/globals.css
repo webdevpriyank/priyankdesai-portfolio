@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #050508;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a12;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6, #22d3ee);
+  border-radius: 999px;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-violet via-fuchsia-400 to-accent-cyan;
+  }
+
+  .bg-glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 0 40px -10px rgba(139, 92, 246, 0.35);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 1) 40%,
+      rgba(255, 255, 255, 0.4) 60%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Big, continuously-shifting rainbow gradient used for the hero name */
+  .text-gradient-animated {
+    background: linear-gradient(
+      90deg,
+      #8b5cf6,
+      #d946ef,
+      #22d3ee,
+      #34d399,
+      #8b5cf6
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientX 6s ease infinite;
+  }
+}
+
+.section-container {
+  @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+}
