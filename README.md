@@ -33,7 +33,6 @@ cp .env.example .env
 Edit `.env`:
 
 ```
-DATABASE_URL="file:./dev.db"           # local SQLite database
 ADMIN_USERNAME="priyank"               # whatever you want to log in with
 ADMIN_PASSWORD="a-strong-password"     # change this
 AUTH_SECRET="..."                      # generate with: openssl rand -base64 48
