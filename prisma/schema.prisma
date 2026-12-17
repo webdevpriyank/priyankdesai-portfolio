@@ -1,13 +1,18 @@
 // Prisma schema for priyankdesai.in portfolio
 // Docs: https://pris.ly/d/prisma-schema
+//
+// Database: MySQL / MariaDB (Hostinger). Long-form fields use @db.Text /
+// @db.MediumText because Prisma maps plain `String` to VARCHAR(191) on MySQL.
+// TEXT columns intentionally have no @default — MySQL rejects literal defaults
+// on TEXT, so application code always supplies a value.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
 /// Singleton row holding the "About / Hero" content shown on the homepage.
@@ -15,16 +20,16 @@ model Profile {
   id          String   @id @default(cuid())
   name        String   @default("Priyank Desai")
   title       String   @default("Head of Product Development")
-  tagline     String   @default("I build products, lead teams, and ship fintech at scale.")
-  bio         String   @default("")
+  tagline     String   @default("I build products, lead teams, and ship fintech at scale.") @db.VarChar(500)
+  bio         String   @db.Text
   email       String   @default("hello@priyankdesai.in")
   phone       String   @default("+918347985001")
   location    String   @default("Vapi, Gujarat, India")
-  avatarUrl   String?
-  resumeUrl   String?
-  githubUrl   String?
-  linkedinUrl String?
-  twitterUrl  String?
+  avatarUrl   String?  @db.VarChar(1000)
+  resumeUrl   String?  @db.VarChar(1000)
+  githubUrl   String?  @db.VarChar(500)
+  linkedinUrl String?  @db.VarChar(500)
+  twitterUrl  String?  @db.VarChar(500)
   yearsActive Int      @default(2011)
   updatedAt   DateTime @updatedAt
 }
@@ -33,12 +38,12 @@ model Experience {
   id          String   @id @default(cuid())
   role        String
   company     String
-  companyUrl  String?
+  companyUrl  String?  @db.VarChar(500)
   location    String?
   startDate   String
   endDate     String?
   current     Boolean  @default(false)
-  description String   @default("")
+  description String   @db.Text
   order       Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -58,16 +63,18 @@ model Skill {
   order      Int           @default(0)
   categoryId String
   category   SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId])
 }
 
 model Project {
   id          String   @id @default(cuid())
   title       String
   client      String?
-  url         String?
-  imageUrl    String?
-  description String   @default("")
-  tags        String   @default("")
+  url         String?  @db.VarChar(500)
+  imageUrl    String?  @db.VarChar(1000)
+  description String   @db.Text
+  tags        String   @default("") @db.VarChar(500)
   featured    Boolean  @default(false)
   order       Int      @default(0)
   createdAt   DateTime @default(now())
@@ -79,7 +86,52 @@ model ContactMessage {
   name      String
   email     String
   subject   String?
-  message   String
+  message   String   @db.Text
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Blog
+// ---------------------------------------------------------------------------
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Post {
+  id              String     @id @default(cuid())
+  /// URL segment: /blog/<slug>. Unique, lowercase, hyphenated.
+  slug            String     @unique
+  title           String     @db.VarChar(255)
+  /// Short summary shown on cards and used as the meta description fallback.
+  excerpt         String     @db.Text
+  /// Article body in Markdown (GitHub-flavoured).
+  content         String     @db.MediumText
+  coverImageUrl   String?    @db.VarChar(1000)
+  coverImageAlt   String?    @db.VarChar(255)
+
+  // --- SEO overrides (fall back to title / excerpt when empty) ---
+  metaTitle       String?    @db.VarChar(255)
+  metaDescription String?    @db.VarChar(320)
+  /// Set only when the post was first published elsewhere (cross-posting).
+  canonicalUrl    String?    @db.VarChar(500)
+  noIndex         Boolean    @default(false)
+
+  status          PostStatus @default(DRAFT)
+  publishedAt     DateTime?
+  readingMinutes  Int        @default(1)
+  tags            Tag[]
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model Tag {
+  id    String @id @default(cuid())
+  name  String @unique
+  slug  String @unique
+  posts Post[]
 }

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import type { Experience, Profile, Project, Skill, SkillCategory } from "@prisma/client";
 import Navbar from "@/components/Navbar";
@@ -15,6 +16,13 @@ import Footer from "@/components/Footer";
 // immediately without needing a rebuild/redeploy.
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/blog/rss.xml" },
+  },
+};
 
 const DEFAULT_PROFILE = {
   name: "Priyank Desai",

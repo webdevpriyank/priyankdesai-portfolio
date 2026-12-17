@@ -34,9 +34,13 @@ yarn-error.log*
 next-env.d.ts
 
 # prisma
+/prisma/dev.db
 /prisma/dev.db-journal
 
 # uploads (user content, not source)
 /public/uploads/*
 !/public/uploads/.gitkeep
 !/public/uploads/priyank-desai-profile.jpeg
+
+# runtime uploads (local fallback when Vercel Blob is not configured)
+/uploads/

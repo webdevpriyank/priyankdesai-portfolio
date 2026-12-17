@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+// Section links are prefixed with "/" so they also work from /blog pages.
 const LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar({ name }: { name: string }) {
@@ -49,7 +51,7 @@ export default function Navbar({ name }: { name: string }) {
             )}
           >
             <a
-              href="#top"
+              href="/#top"
               className="font-creative text-lg font-bold tracking-tight text-white transition hover:text-gradient-animated"
             >
               {name.split(" ")[0]}
@@ -67,7 +69,7 @@ export default function Navbar({ name }: { name: string }) {
                 </a>
               ))}
               <a
-                href="#contact"
+                href="/#contact"
                 className="rounded-full bg-gradient-to-r from-accent-violet to-accent-cyan px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-accent-violet/20 transition hover:brightness-110"
               >
                 Let&apos;s talk

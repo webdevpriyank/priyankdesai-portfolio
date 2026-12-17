@@ -7,6 +7,7 @@ import {
   FiCode,
   FiFolder,
   FiMail,
+  FiFileText,
   FiLogOut,
   FiExternalLink,
 } from "react-icons/fi";
@@ -17,6 +18,7 @@ const NAV = [
   { href: "/admin/experience", label: "Experience", icon: FiBriefcase },
   { href: "/admin/skills", label: "Skills", icon: FiCode },
   { href: "/admin/projects", label: "Projects", icon: FiFolder },
+  { href: "/admin/blog", label: "Blog", icon: FiFileText },
   { href: "/admin/messages", label: "Messages", icon: FiMail },
 ];
 
