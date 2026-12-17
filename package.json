@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:import": "tsx prisma/import-sqlite-export.ts",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed-blog": "tsx prisma/seed-blog.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {

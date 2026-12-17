@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Payment state machine</title>
+  <desc id="d">A payment moves from Created to Processing, then to Succeeded, Failed or Pending. Pending later resolves to Succeeded or Failed, and Succeeded payments can be Refunded.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .box{fill:#12121d;stroke-width:2.5}
+      .t{font:600 20px system-ui,-apple-system,Segoe UI,sans-serif;fill:#e2e8f0;text-anchor:middle}
+      .s{font:15px system-ui,-apple-system,Segoe UI,sans-serif;fill:#94a3b8;text-anchor:middle}
+      .l{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#a)}
+      .dl{stroke:#94a3b8;stroke-width:2;fill:none;stroke-dasharray:7 6;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1000" height="440" rx="20" fill="#0a0a12"/>
+
+  <rect class="box" x="30" y="185" width="150" height="70" rx="14" stroke="#64748b"/>
+  <text class="t" x="105" y="227">Created</text>
+
+  <rect class="box" x="250" y="185" width="170" height="70" rx="14" stroke="#8b5cf6"/>
+  <text class="t" x="335" y="227">Processing</text>
+
+  <rect class="box" x="520" y="40" width="170" height="70" rx="14" stroke="#34d399"/>
+  <text class="t" x="605" y="82">Succeeded</text>
+
+  <rect class="box" x="520" y="185" width="170" height="70" rx="14" stroke="#fbbf24"/>
+  <text class="t" x="605" y="227">Pending</text>
+
+  <rect class="box" x="520" y="330" width="170" height="70" rx="14" stroke="#f87171"/>
+  <text class="t" x="605" y="372">Failed</text>
+
+  <rect class="box" x="800" y="40" width="170" height="70" rx="14" stroke="#22d3ee"/>
+  <text class="t" x="885" y="82">Refunded</text>
+
+  <path class="l" d="M180 220 H248"/>
+  <text class="s" x="214" y="205">pay</text>
+
+  <path class="l" d="M420 205 C 470 205, 470 75, 518 75"/>
+  <path class="l" d="M420 220 H518"/>
+  <path class="l" d="M420 235 C 470 235, 470 365, 518 365"/>
+  <text class="s" x="470" y="125">confirmed</text>
+  <text class="s" x="470" y="210">no reply</text>
+  <text class="s" x="470" y="322">declined</text>
+
+  <path class="dl" d="M640 185 V112"/>
+  <path class="dl" d="M640 255 V328"/>
+  <text class="s" x="725" y="155">resolved via</text>
+  <text class="s" x="725" y="175">webhook / poll</text>
+
+  <path class="l" d="M690 75 H798"/>
+  <text class="s" x="744" y="62">refund</text>
+
+  <text class="s" x="835" y="230" style="text-anchor:start">Every state needs</text>
+  <text class="s" x="835" y="252" style="text-anchor:start">a designed screen.</text>
+</svg>
