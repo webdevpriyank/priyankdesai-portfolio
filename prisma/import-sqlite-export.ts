@@ -7,9 +7,13 @@
  *
  * Safe to re-run: rows whose id already exists are skipped.
  */
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { PrismaClient } from "@prisma/client";
+
+// The Prisma CLI reads .env automatically, but a plain script does not.
+const envFile = path.join(__dirname, "..", ".env");
+if (!process.env.DATABASE_URL && existsSync(envFile)) process.loadEnvFile(envFile);
 
 const prisma = new PrismaClient();
 
