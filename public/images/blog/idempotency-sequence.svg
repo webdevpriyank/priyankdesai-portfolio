@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Idempotency key request sequence</title>
+  <desc id="d">The client sends POST /payments with key K1; the server stores K1 and charges once. The response is lost, so the client retries with the same key K1; the server finds K1 and returns the saved response without charging again.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/>
+    </marker>
+    <style>
+      .h{font:600 20px system-ui,-apple-system,Segoe UI,sans-serif;fill:#e2e8f0;text-anchor:middle}
+      .m{font:15px ui-monospace,Menlo,Consolas,monospace;fill:#e2e8f0}
+      .n{font:15px system-ui,-apple-system,Segoe UI,sans-serif;fill:#94a3b8}
+      .life{stroke:rgba(255,255,255,0.18);stroke-width:2;stroke-dasharray:6 6}
+    </style>
+  </defs>
+  <rect width="1000" height="520" rx="20" fill="#0a0a12"/>
+
+  <rect x="60" y="30" width="180" height="56" rx="14" fill="#12121d" stroke="#8b5cf6" stroke-width="2.5"/>
+  <text class="h" x="150" y="65">Client</text>
+  <rect x="410" y="30" width="180" height="56" rx="14" fill="#12121d" stroke="#22d3ee" stroke-width="2.5"/>
+  <text class="h" x="500" y="65">Your API</text>
+  <rect x="760" y="30" width="180" height="56" rx="14" fill="#12121d" stroke="#d946ef" stroke-width="2.5"/>
+  <text class="h" x="850" y="65">Payment provider</text>
+
+  <line class="life" x1="150" y1="86" x2="150" y2="500"/>
+  <line class="life" x1="500" y1="86" x2="500" y2="500"/>
+  <line class="life" x1="850" y1="86" x2="850" y2="500"/>
+
+  <!-- First attempt -->
+  <line x1="150" y1="130" x2="495" y2="130" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="m" x="170" y="120">POST /payments  Key: K1</text>
+  <rect x="512" y="148" width="230" height="30" rx="8" fill="rgba(34,211,238,0.12)"/>
+  <text class="n" x="522" y="169">save K1 → "processing"</text>
+  <line x1="500" y1="205" x2="845" y2="205" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="m" x="520" y="196">charge ₹1,250</text>
+  <line x1="850" y1="245" x2="505" y2="245" stroke="#d946ef" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="m" x="640" y="236">charged ✓</text>
+  <rect x="512" y="258" width="250" height="30" rx="8" fill="rgba(52,211,153,0.12)"/>
+  <text class="n" x="522" y="279">save K1 → response</text>
+  <line x1="500" y1="310" x2="330" y2="310" stroke="#34d399" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="300" y="318" font-size="26" fill="#f87171" font-family="system-ui">✕</text>
+  <text class="n" x="190" y="292">response lost (timeout)</text>
+
+  <!-- Retry -->
+  <line x1="150" y1="370" x2="495" y2="370" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="m" x="170" y="360">retry  Key: K1</text>
+  <rect x="512" y="388" width="290" height="30" rx="8" fill="rgba(52,211,153,0.12)"/>
+  <text class="n" x="522" y="409">K1 found → no second charge</text>
+  <line x1="500" y1="450" x2="155" y2="450" stroke="#34d399" stroke-width="2.5" marker-end="url(#a)"/>
+  <text class="m" x="200" y="440">201 (saved response)</text>
+</svg>
