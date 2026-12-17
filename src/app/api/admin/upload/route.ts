@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
+import { IMAGE_TYPES, uploadDir } from "@/lib/uploads";
 
 export const runtime = "nodejs";
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
-const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml"];
 
 export async function POST(req: NextRequest) {
   const formData = await req.formData();
@@ -15,7 +15,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "No file provided" }, { status: 400 });
   }
 
-  if (!ALLOWED_TYPES.includes(file.type)) {
+  const ext = IMAGE_TYPES[file.type];
+  if (!ext) {
     return NextResponse.json({ error: "Unsupported file type" }, { status: 400 });
   }
 
@@ -23,7 +24,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "File too large (max 5MB)" }, { status: 400 });
   }
 
-  const ext = file.name.split(".").pop() || "bin";
   const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
   // Prefer Vercel Blob storage when configured — required for persistence on
@@ -41,19 +41,19 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Fallback: write into /public/uploads. Works for local dev and
-  // traditional/self-hosted (VPS, Docker) deployments with a writable,
-  // persistent filesystem — not suitable for Vercel's serverless functions.
+  // Fallback: write to UPLOAD_DIR on local disk, served at /uploads/<name> by
+  // src/app/uploads/[...path]/route.ts. Works on hosts with a persistent disk
+  // (Hostinger, VPS, Docker) — not on Vercel's serverless functions.
   try {
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
+    const dir = uploadDir();
+    await mkdir(dir, { recursive: true });
     const bytes = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(uploadsDir, filename), bytes);
+    await writeFile(path.join(dir, filename), bytes);
     return NextResponse.json({ url: `/uploads/${filename}` });
   } catch (err) {
     console.error("Local upload failed:", err);
     return NextResponse.json(
-      { error: "Upload failed. Configure BLOB_READ_WRITE_TOKEN for persistent storage." },
+      { error: "Upload failed. Check that UPLOAD_DIR exists and is writable." },
       { status: 500 }
     );
   }

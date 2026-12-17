@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, Unbounded, Caveat } from "next/font/google";
 import "./globals.css";
 import { prisma } from "@/lib/prisma";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,10 +46,8 @@ export async function generateMetadata(): Promise<Metadata> {
     // DB not reachable at build time (e.g. static export) — fall back to defaults.
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://priyankdesai.in";
-
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: new URL(SITE_URL),
     title: `${name} | Portfolio`,
     description: tagline,
     keywords: [
@@ -62,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: `${name} | Portfolio`,
       description: tagline,
-      url: siteUrl,
+      url: SITE_URL,
       siteName: name,
       type: "website",
     },

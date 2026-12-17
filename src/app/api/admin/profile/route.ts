@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   let profile = await prisma.profile.findFirst();
   if (!profile) {
-    profile = await prisma.profile.create({ data: {} });
+    profile = await prisma.profile.create({ data: { bio: "" } });
   }
   return NextResponse.json(profile);
 }
